@@ -62,7 +62,7 @@ N4 以上多已進入系統性文獻回顧或護理專案研究，本技能不�
 
 **dispatch 原則**：彼此輸入沒依賴的 agent 一律**並行**呼叫（Phase 4 多篇 CASP、Phase 6 各節、Phase 7 語氣+APA、Phase 5.5 個案+應用）。Claude 在互動協助情境下也應採同樣邏輯。
 
-**CLI 介面**：
+**CLI 介面**（API 金鑰在 repo 根 `.env`，為 1Password `op://` 參照；一律以 `op run --env-file=<repo 根>/.env -- zh-ebn-report ...` 執行，否則拿到的是字面 `op://...`）：
 
 ```
 zh-ebn-report init --type reading|case --topic "..."
