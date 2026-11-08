@@ -56,6 +56,25 @@ zh-ebn-report --help
 zh-ebn-report tools --help
 ```
 
+## 在 Microsoft Copilot 中使用（不能上傳 zip 時）
+
+每次 release 除了 `.skill`，也會附上 Copilot 可以直接讀的單一檔案（[到 Releases 下載](https://github.com/htlin222/zh-ebn-report-skill/releases/latest)）：
+
+| 檔案 | 用途 |
+|---|---|
+| `zh-ebn-report-copilot.md`（或內容相同的 `.txt`） | 知識檔：`SKILL.md` 加上所有 references 合併成一份。上傳到 Copilot Chat，或作為代理程式的「知識」 |
+| `zh-ebn-report-copilot-instructions.txt` | 精簡版指示（8,000 字元內），貼進 Agent Builder／Copilot Studio 的「指示」欄位 |
+
+Copilot 版只包含寫作教練的知識。Python pipeline（自動搜尋、CrossRef DOI 驗證、DOCX 輸出）在 Copilot 中無法執行，知識檔開頭會說明哪些步驟要改為手動。
+
+本機產生：
+
+```bash
+python3 copilot/build.py --out dist
+```
+
+指示內容的原始檔是 `copilot/instructions.md`，知識檔開頭說明是 `copilot/preamble.md`。修改 `SKILL.md` 或 references 後不需要另外維護，release 時會自動重新合併。
+
 ## Skill 內容（一整包）
 
 ```

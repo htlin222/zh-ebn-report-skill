@@ -28,11 +28,16 @@ jobs:
           cd ..
           cp zh-ebn-report.zip zh-ebn-report.skill
 
+      - name: Build Microsoft Copilot files
+        run: python3 copilot/build.py --out dist --version "${GITHUB_SHA::7}"
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: zh-ebn-report-${{ steps.version.outputs.sha }}
-          path: zh-ebn-report.skill
+          path: |
+            zh-ebn-report.skill
+            dist/zh-ebn-report-copilot*
 
       - name: Create GitHub Release
         env:
@@ -55,8 +60,19 @@ jobs:
           \`\`\`
 
           或從下方 assets 直接下載 \`.skill\` 檔案。
+
+          ### Microsoft Copilot（不能上傳 zip 時）
+
+          - \`zh-ebn-report-copilot.md\`（或內容相同的 \`.txt\`）：知識檔，上傳到 Copilot Chat，或作為代理程式的「知識」
+          - \`zh-ebn-report-copilot-instructions.txt\`：貼進 Copilot 代理程式的「指示」欄位
+
+          Copilot 版只包含寫作教練的知識，Python pipeline（自動搜尋、DOI 驗證、DOCX 輸出）在 Copilot 中無法執行。
           EOF
           gh release create "${TAG}" \
             --title "zh-ebn-report skill ${TAG}" \
             --notes-file release-notes.md \
-            zh-ebn-report.skill
+            zh-ebn-report.skill \
+            dist/zh-ebn-report-copilot.md \
+            dist/zh-ebn-report-copilot.txt \
+            dist/zh-ebn-report-copilot-instructions.md \
+            dist/zh-ebn-report-copilot-instructions.txt
